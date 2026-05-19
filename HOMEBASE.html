@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CODESIX</title>
+
+    <!-- link css -->
+    <link rel="stylesheet" href="HOME.css" />
+
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;400;700&display=swap" rel="stylesheet"/>
+
+    <!-- feather icon -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- alpine js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  </head>
+
+  <body>
+    <!-- navbar start -->
+    <nav class="navbar" x-data>
+      <a href="#" class="navbar-logo"><span>CODE</span>SIX</a>
+
+      <div class="navbar-nav" x-data>
+        <a href="#home">Beranda</a>
+        <a href="#visi">Visi dan Misi</a>
+        <a href="#about">Tentang CODESIX</a>
+        <a href="#menu">Menu T-Shirt</a>
+        <a href="#products">Produk T-Shirt</a>
+        <a href="#contact">Kontak</a>
+      </div>
+
+      <div class="navbar-extra" >
+        <a href="#" id="search-button"><i data-feather="search"></i></a>
+        <a href="#" id="shopping-bag-button">
+          <i data-feather="shopping-bag"></i>
+        <span class="quantity-badge" x-show="$store.bag.quantity" x-text="$store.bag.quantity"></span>
+        </a>
+        <a href="javascript:void(0)" id="hamburger-menu"><i data-feather="menu"></i></a>
+      </div>
+
+      <!-- search form -->
+      <div class="search-form">
+        <input type="search" id="search-box" placeholder="search here..." />
+        <label for="search-box"><i data-feather="search"></i></label>
+      </div>
+
+      <!-- shopping bag -->
+      <div class="shopping-bag">
+        <template x-for="(item, index) in $store.bag.items" x-key="index">
+        <div class="bag-item">
+          <img :src="item.img" :alt="item.name" />
+          <div class="item-detail">
+            <h3 x-text="item.name"></h3>
+            <p>Ukuran: <span x-text="item.size"></span></p>
+            <div class="item-price">
+              <span x-text="rupiah(item.price)"></span> &times;
+              <button id="remove" @click="$store.bag.remove(item.id, item.size)">&minus;</button>
+              <span x-text="item.quantity"></span>
+              <button id="add" @click="$store.bag.add(item)">&plus;</button> &equals;
+              <span x-text="rupiah(item.total)"></span>
+            </div>
+          </div>
+        </div>
+        </template>
+        <h4 x-show="!$store.bag.items.length" style="margin-top: 1rem;">Kosong</h4>
+        <div x-show="$store.bag.items.length">
+
+  <!-- Muncul hanya jika voucher benar -->
+  <template x-if="$store.bag.discount > 0">
+    <div>
+      <h4>
+        Total Awal :
+        <span x-text="rupiah($store.bag.total)"></span>
+      </h4>
+
+      <h4 style="color: green;">
+        Diskon 5% :
+        - <span x-text="rupiah($store.bag.discount)"></span>
+      </h4>
+    </div>
+  </template>
+
+  <!-- Selalu muncul -->
+  <h4>
+    Total Bayar :
+    <span x-text="rupiah($store.bag.total - $store.bag.discount)"></span>
+  </h4>
+
+</div>
+
+        <div class="form-container" x-show="$store.bag.items.length">
+          <form action="" id="checkoutForm">
+            <input type="hidden" name="items" x-model="JSON.stringify($store.bag.items)">
+            <input type="hidden" name="total" x-model="$store.bag.total">
+            <h5>Detail Pelanggan</h5>
+
+            <label for="name">
+              <span>Nama</span>
+              <input type="text" name="name" id="name">
+            </label>
+
+            <label for="email">
+              <span>Email</span>
+              <input type="email" name="email" id="email">
+            </label>
+
+            <label for="phone">
+              <span>No HP</span>
+              <input type="number" name="phone" id="phone" autocomplete="off">
+            </label>
+
+            <label for="voucher">
+              <span>Kode Voucher</span>
+              <input type="text" name="voucher" id="voucher" placeholder="">
+            </label>
+
+            <p id="voucher-info" style="color: green; font-size: 0.9rem;"></p>
+
+            <button class="checkout-button disabled" type="submit" id="checkout-button" value="checkout">Checkout</button>
+          </form>
+        </div>
+      </div>
+    </nav>
+    <!-- navbar end -->
+
+    <!-- hero -->
+    <section class="hero" id="home">
+      <main class="content">
+        <h1>T-Shirt <span>CODE</span>SIX</h1>
+        <p>
+          Setiap orang punya “kode” uniknya sendiri <br>
+          <b>CODESIX</b> hadir untuk mengekspresikannya dengan gaya.
+        </p>
+      </main>
+    </section>
+
+    <!-- visi misi -->
+    <section id="visi" class="visi">
+      <div class="card-content">
+        <h1 class="title">Visi & Misi <span>CODE</span>SIX</h1>
+
+        <h2 class="sub-title">Visi</h2>
+        <p class="text">
+          <b>CODESIX</b> memiliki visi untuk menjadi brand fashion lokal yang mampu berkembang dan dikenal luas sebagai representasi gaya hidup generasi muda yang modern, dinamis, dan penuh identitas. Dengan mengedepankan kreativitas dan inovasi, CODESIX berupaya menghadirkan produk yang tidak hanya mengikuti tren, tetapi juga memiliki karakter kuat dan nilai yang relevan sepanjang waktu.
+        </p>
+
+        <h2 class="sub-title">Misi</h2>
+        <ul class="list">
+          <li>Menghadirkan produk fashion berkualitas dengan desain fleksibel dan mengikuti perkembangan zaman.</li>
+          <li>Membangun identitas brand yang kuat melalui konsep yang konsisten.</li>
+          <li>Memberikan pengalaman yang meningkatkan rasa percaya diri bagi setiap pengguna.</li>
+          <li>Mengembangkan kreativitas dan inovasi agar mampu bersaing di industri fashion.</li>
+          <li>Mendukung pertumbuhan brand lokal agar dapat berkembang ke tingkat yang lebih luas.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- about -->
+    <section id="about" class="about">
+      <h2>Tentang <span>CODE</span>SIX</h2>
+
+      <div class="row">
+        <div class="about-img">
+          <img src="SEMUA.jpeg" alt="CODESIX Image" />
+        </div>
+
+        <div class="content">
+          <h2>Tentang <span>CODE</span>SIX</h2>
+          <p>
+            <b>CODESIX</b> merupakan brand fashion yang hadir sebagai bentuk <b>ekspresi gaya hidup generasi muda yang dinamis, modern, dan penuh identitas</b>.
+
+          </p>
+          <p><b>CODESIX</b> berasal dari kata <b>code</b> yang melambangkan identitas unik setiap individu, dan <b>six</b> yang mencerminkan <b>keseimbangan serta kekuatan</b>.
+             Di tengah perkembangan fashion yang cepat, <b>CODESIX</b> menghadirkan produk yang tidak hanya mengikuti tren, tetapi juga berkarakter dan relevan.
+           Dengan desain yang fleksibel dan terus berkembang, <b>CODESIX</b> menjadi wadah bagi anak muda untuk mengekspresikan diri dengan percaya diri dan tetap stylish.
+          </p> 
+        </div>
+      </div>
+    </section>
+
+    <!-- menu section -->
+    <section id="menu" class="menu" x-data="product()">
+      <h2>T-Shirt <span>CODE</span>SIX</h2>
+      <p>
+        Koleksi <b>CODESIX</b> mengutamakan kesederhanaan dan kenyamanan,
+        dengan bahan premium dan detail yang rapi.
+      </p>
+
+      <div class="row">
+
+        <div class="menu-card">
+          <img src="hitam-tshirt.jpeg" class="menu-cdx" />
+          <h3 class="menu-card-title">CODESIX - Fit Black Protocol</h3>
+          <p class="menu-card-price">IDR 125k</p>
+          <button @click="openModalById(1)" class="info-btn">
+            <i data-feather="info"></i>
+          </button>
+        </div>  
+
+        <div class="menu-card">
+          <img src="putih-tshirt.jpeg" class="menu-cdx" />
+          <h3 class="menu-card-title">CODESIX - Fit White Signal</h3>
+          <p class="menu-card-price">IDR 125k</p>
+          <button @click="openModalById(2)" class="info-btn">
+            <i data-feather="info"></i>
+          </button>
+        </div>
+
+        <div class="menu-card">
+          <img src="cream-tshirt.jpeg" class="menu-cdx" />
+          <h3 class="menu-card-title">CODESIX - Fit Beige System</h3>
+          <p class="menu-card-price">IDR 125K</p>
+          <button @click="openModalById(3)" class="info-btn">
+            <i data-feather="info"></i>
+          </button>
+        </div>
+
+        <div class="menu-card">
+          <img src="coklat-tshirt.jpeg" class="menu-cdx" />
+          <h3 class="menu-card-title">CODESIX - Fit Brown Sequence</h3>
+          <p class="menu-card-price">IDR 125K</p>
+          <button @click="openModalById(4)" class="info-btn">
+            <i data-feather="info"></i>
+          </button>
+        </div>
+      </div>
+      <div class="modal" x-show="modalOpen" x-transition @click="closeModal()">
+      <div class="modal-container" @click.stop>
+
+        <a href="#" class="close-icon" @click.prevent="closeModal()">
+          <i data-feather="x"></i>
+        </a>
+
+        <div class="modal-content" x-show="selectedItem">
+
+          <img :src="selectedItem.img" :alt="selectedItem.name">
+
+          <div class="product-content">
+            <h3 x-text="selectedItem.name"></h3>
+
+            <p x-text="selectedItem.description"></p>
+
+            <h4 x-text="'Rp ' + selectedItem.price.toLocaleString('id-ID')"></h4>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    </section>
+
+
+    <!-- products section -->
+    <section id="menu" class="menu">
+      <h2>Produk <span>CODE</span>SIX</h2>
+      <p>Pilih T-Shirt favoritmu dan checkout sekarang!</p>
+      <div id="products" class="products" x-data="product()">
+        <div class="row">
+          <template x-for="(item, index) in items" :key="index">
+            <div class="product-card">
+              <div class="product-icons">
+                <a href="#" @click.prevent="
+                  if(!item.selectedSize){
+                    alert('Pilih ukuran dulu!');
+                  } else {
+                    $store.bag.add(item);
+                  }
+                ">
+                  <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <use href="feather-sprite.svg#shopping-bag" />
+                  </svg>
+                </a>
+              </div>
+
+              <div class="product-image">
+                <img :src="item.img" :alt="item.name" />
+              </div>
+
+              <div class="product-content">
+                <h3 x-text="item.name"></h3>
+
+                <div class="product-size">
+                  <button 
+                    :class="{'active': item.selectedSize === 'M'}"
+                    @click="item.selectedSize='M'">M</button>
+
+                  <button 
+                    :class="{'active': item.selectedSize === 'L'}"
+                    @click="item.selectedSize='L'">L</button>
+
+                  <button 
+                    :class="{'active': item.selectedSize === 'XL'}"
+                    @click="item.selectedSize='XL'">XL</button>
+                </div>
+
+                <div class="product-stars">
+                  <svg
+                    width="24"
+                    height="24"
+                    fill="currentColor"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <use href="feather-sprite.svg#star" />
+                  </svg>
+                  <svg
+                    width="24"
+                    height="24"
+                    fill="currentColor"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <use href="feather-sprite.svg#star" />
+                  </svg>
+                  <svg
+                    width="24"
+                    height="24"
+                    fill="currentColor"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <use href="feather-sprite.svg#star" />
+                  </svg>
+                  <svg
+                    width="24"
+                    height="24"
+                    fill="currentColor"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <use href="feather-sprite.svg#star" />
+                  </svg>
+                  <svg
+                    width="24"
+                    height="24"
+                    fill="currentColor"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <use href="feather-sprite.svg#star" />
+                  </svg>
+                </div>
+
+                <div class="product-price">
+                  <span x-text="rupiah(item.price)"></span>
+                </div>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- contact -->
+ <section id="contact" class="contact">
+    <h2>kontak <span>CODE</span>SIX</h2>
+    <p>Kirim pesan jika ada pertanyaan, kritik dan saran kalian!</p>
+
+    <div class="row">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3950.954396244015!2d112.62430937300398!3d-8.003640192022289!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd62807080d0b53%3A0x6d49c6104b0c79b3!2sSMK%20Negeri%201%20Kota%20Malang!5e0!3m2!1sid!2sid!4v1763530872838!5m2!1sid!2sid"
+        class="map"
+        loading="lazy"
+        allowfullscreen
+      ></iframe>
+
+      <form>
+        <div class="input-group">
+          <i data-feather="user"></i>
+          <input type="text" placeholder="Nama" />
+        </div>
+
+        <div class="input-group">
+          <i data-feather="mail"></i>
+          <input type="email" placeholder="Email" />
+        </div>
+
+        <div class="input-group">
+          <i data-feather="phone"></i>
+          <input type="text" placeholder="No HP" />
+        </div>
+
+        <button class="btn" type="button" onclick="sendToWhatsApp()">Kirim Pesan</button>
+
+
+      </form>
+    </div>
+  </section>
+
+    <!-- footer -->
+  <footer>
+    <div class="socials">
+      <a href="#"><i data-feather=""></i></a>
+    </div>
+
+    <div class="links">
+      <a href="#home">Beranda</a>
+      <a href="#about">Tentang CODESIX</a>
+      <a href="#menu">Menu T-Shirt</a>
+      <a href="#products">Produk T-Shirt</a>
+      <a href="#contact">Kontak</a>
+    </div>
+
+    <div class="credit">
+      <p>Created by <a href="">Nando-Fian</a>. &copy; 2026.</p>
+    </div>
+  </footer>
+
+  <!-- feather replace -->
+  <script>feather.replace();</script>
+  <script>
+  function sendToWhatsApp() {
+    const name = document.querySelector('input[placeholder="Nama"]').value;
+    const email = document.querySelector('input[placeholder="Email"]').value;
+    const phone = document.querySelector('input[placeholder="No HP"]').value;
+
+    const nomorWa = "6289608681338";
+
+    const pesan = `Pertanyaan, Kritik dan Saran%0A%0ANama: ${name}%0AEmail: ${email}%0ANo HP: ${phone}%0A%0APesan: `;
+
+    const url = `https://wa.me/${nomorWa}?text=${pesan}`;
+
+    window.open(url, "_blank");
+  }
+</script>
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/69cb340345372f1c4ad3ee9f/1jl0s6bpf';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})(); 
+</script>
+
+    <!-- feather replace -->
+    <script>feather.replace();</script>
+
+    <!-- script -->
+    <script src="script.js"></script>
+    <script src="app.js"></script>
+
+    
+  </body>
+</html>
